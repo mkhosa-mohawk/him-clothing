@@ -148,6 +148,10 @@ function open(i){
       ? `<div class="phone own"><div class="scr"><iframe src="${src}" title="${v.t}, phone"></iframe></div></div><div class="cap">Phone, iPhone 11 Pro Max</div>`
       : `<div class="phone"><div class="notch"></div><div class="scr" style="background:${v.sb};color:${v.sbc || '#111'}"><div class="sb">9:41</div><iframe src="${src}" title="${v.t}, phone"></iframe><div class="hb"></div></div></div><div class="cap">Phone, iPhone 11 Pro Max</div>`)
     : `<iframe src="${src}" title="${v.t}"></iframe>`;
+  // hide the site's own scroll bar inside the viewer (it still scrolls)
+  stage.querySelectorAll('iframe').forEach(fr => fr.addEventListener('load', () => {
+    try { const s = fr.contentDocument.createElement('style'); s.textContent = 'html,body{scrollbar-width:none!important}::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}'; fr.contentDocument.head.appendChild(s); } catch (e) {}
+  }));
   view.hidden = false; document.body.style.overflow = 'hidden';
   history.replaceState(null, '', '#' + v.k);
   requestAnimationFrame(fit);
