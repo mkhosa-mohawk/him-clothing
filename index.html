@@ -96,8 +96,8 @@ h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em}
 // Links work both on this PC (localhost) and in the Claude side panel.
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
 const F = LOCAL
-  ? {main:'index.html', mock:'mockups/m1_outside_the_box.html', simple:'mockups/m2_simple_elegant.html', rack:'mockups/m4_coat_rack.html', rack2:'mockups/m5_coat_rack_2.html', simple2:'mockups/m6_simple_white.html', simple3:'mockups/m7_simple_dark.html'}
-  : {main:'main.html', mock:'mockups.html', simple:'simple.html', rack:'rack.html', rack2:'rack2.html', simple2:'simple2.html', simple3:'simple3.html'};
+  ? {main:'index.html', mock:'mockups/m1_outside_the_box.html', simple:'mockups/m2_simple_elegant.html', rack:'mockups/m4_coat_rack.html', rack2:'mockups/m5_coat_rack_2.html', simple2:'mockups/m6_simple_white.html', simple3:'mockups/m7_simple_dark.html', roadmap:'mockups/m8_roadmap.html'}
+  : {main:'main.html', mock:'mockups.html', simple:'simple.html', rack:'rack.html', rack2:'rack2.html', simple2:'simple2.html', simple3:'simple3.html', roadmap:'roadmap.html'};
 const IMG = 'img/';
 document.getElementById('logo').src = IMG + 'logo-him.png';
 
@@ -106,6 +106,7 @@ const V = [
   {k:'E', l:'E', t:'Simple and elegant', d:'Quiet and classy. Lots of space, a serif font, thin gold lines.', img:'polo-white.jpg', url:F.simple, own:false, isNew:true, sb:'#f7f2ee'},
   {k:'I', l:'I', t:'Simple 2: clean white', d:'Bright white, big bold words that slide up, photos that wipe in, a picture that drifts as you scroll.', img:'hoodie-black.jpg', url:F.simple2, own:false, isNew:true, sb:'#ffffff'},
   {k:'J', l:'J', t:'Simple 3: dark spotlight', d:'One hoodie floating in a soft spotlight. Tap a colour and the hoodie and glow fade over. Letters fade in one by one.', img:'hoodie-espresso.jpg', url:F.simple3, own:false, isNew:true, sb:'#0b0a09', sbc:'#fff'},
+  {k:'K', l:'K', t:'The road to Him', d:'Scroll and walk the road: born, watching, being the guy, the reset, the work, certain. It ends on Be Him.', img:'worn-by-him.jpg', url:F.roadmap, own:false, isNew:true, sb:'#0a0908', sbc:'#fff'},
   {k:'A', l:'A', t:'Night garage', d:'Parking garage at night. Elevator buttons for a menu, parking ticket form.', img:'worn-by-him.jpg', url:F.mock, own:true, tint:'linear-gradient(180deg,rgba(242,194,48,.2),rgba(10,10,10,.55))'},
   {k:'B', l:'B', t:'Swing tags', d:'Everything is a clothing tag. Drag the big tag, flip a tag for price and sizes.', img:'hoodie-espresso.jpg', url:F.mock, own:true},
   {k:'C', l:'C', t:'Stitch station', d:'Pick fabric and thread, watch the logo get stitched live, vote for new colours.', img:'detail-espresso.jpg', url:F.mock, own:true},
