@@ -294,7 +294,7 @@ footer nav{display:flex;gap:26px}
 </div>
 
 <script>
-const I = '../../../img/';
+const I = '../../img/';
 document.querySelectorAll('[data-src]').forEach(el => el.src = I + el.dataset.src);
 document.getElementById('vid').poster = I + 'worn-by-him.jpg';
 document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = I + v.dataset.poster; });
