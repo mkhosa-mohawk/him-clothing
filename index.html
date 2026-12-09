@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Him: all the sites</title>
+<title>Him: all sites, one page</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,8 +80,8 @@ h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em}
 </head>
 <body>
 <div class="wrap" id="home">
-  <div class="top"><img id="logo" alt="Him"><h1>All the sites</h1></div>
-  <p class="sub">Every Him website we made. Pick Computer or Phone first, then tap a site.</p>
+  <div class="top"><img id="logo" alt="Him"><h1>All the sites: one page</h1></div>
+  <p class="sub">Every Him website we made. Pick Computer or Phone first, then tap a site. <a href="pages.html" style="color:#d4a857">See the versions with real pages (Shop, Product, Story)</a></p>
   <div class="pick" id="pick" role="group" aria-label="View as"><button data-m="desk"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Computer</button><button data-m="phone"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone</button></div>
   <div class="grid" id="grid"></div>
 </div>
@@ -99,24 +99,28 @@ h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em}
 <script>
 // Links work both on this PC (localhost) and in the Claude side panel.
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
-const F = LOCAL
-  ? {main:'index.html', mock:'mockups/m1_outside_the_box.html', simple:'mockups/m2_simple_elegant.html', rack:'mockups/m4_coat_rack.html', rack2:'mockups/m5_coat_rack_2.html', simple2:'mockups/m6_simple_white.html', simple3:'mockups/m7_simple_dark.html', roadmap:'mockups/m8_roadmap.html'}
-  : {main:'main.html', mock:'mockups.html', simple:'simple.html', rack:'rack.html', rack2:'rack2.html', simple2:'simple2.html', simple3:'simple3.html', roadmap:'roadmap.html'};
+const F = {main:'main.html', mock:'mockups/m1_outside_the_box.html', simple:'mockups/m2_simple_elegant.html', rack:'mockups/m4_coat_rack.html', rack2:'mockups/m5_coat_rack_2.html', simple2:'mockups/m6_simple_white.html', simple3:'mockups/m7_simple_dark.html', roadmap:'mockups/m8_roadmap.html'};
 const IMG = 'img/';
 document.getElementById('logo').src = IMG + 'logo-him.png';
 
 const V = [
-  {k:'main', l:'1', t:'The first site', d:'Hoodie changes colour under your cursor, shop, details, Her teaser.', img:'hoodie-forest.jpg', url:F.main, own:false, sb:'#f0e6e2'},
-  {k:'E', l:'E', t:'Simple and elegant', d:'Quiet and classy. Lots of space, a serif font, thin gold lines.', img:'polo-white.jpg', url:F.simple, own:false, isNew:true, sb:'#f7f2ee'},
-  {k:'I', l:'I', t:'Simple 2: clean white', d:'Bright white, big bold words that slide up, photos that wipe in, a picture that drifts as you scroll.', img:'hoodie-black.jpg', url:F.simple2, own:false, isNew:true, sb:'#ffffff'},
-  {k:'J', l:'J', t:'Simple 3: dark spotlight', d:'One hoodie floating in a soft spotlight. Tap a colour and the hoodie and glow fade over. Letters fade in one by one.', img:'hoodie-espresso.jpg', url:F.simple3, own:false, isNew:true, sb:'#0b0a09', sbc:'#fff'},
-  {k:'K', l:'K', t:'The road to Him', d:'Scroll and walk the road: born, watching, being the guy, the reset, the work, certain. It ends on Be Him.', img:'worn-by-him.jpg', url:F.roadmap, own:false, isNew:true, sb:'#0a0908', sbc:'#fff'},
-  {k:'A', l:'A', t:'Night garage', d:'Parking garage at night. Elevator buttons for a menu, parking ticket form.', img:'worn-by-him.jpg', url:F.mock, own:true, tint:'linear-gradient(180deg,rgba(242,194,48,.2),rgba(10,10,10,.55))'},
-  {k:'B', l:'B', t:'Swing tags', d:'Everything is a clothing tag. Drag the big tag, flip a tag for price and sizes.', img:'hoodie-espresso.jpg', url:F.mock, own:true},
-  {k:'C', l:'C', t:'Stitch station', d:'Pick fabric and thread, watch the logo get stitched live, vote for new colours.', img:'detail-espresso.jpg', url:F.mock, own:true},
-  {k:'D', l:'D', t:'Group chat', d:'The site is a text chat with the guys. Video and hoodies arrive as messages.', img:'hoodie-black.jpg', url:F.mock, own:true},
-  {k:'G', l:'G', t:'The coat rack', d:'A clothing rail with the real hoodie photos hanging on it. Slide through the colours. Zip-up, polo, T-shirt and Her wait for real photos.', img:'polo-white.jpg', url:F.rack, own:false, isNew:true, sb:'#f9ede8'},
-  {k:'H', l:'H', t:'Coat rack 2', d:'A boutique wall: warm lights, a brass rail, wooden hangers and an oak floor, with the real hoodie photos hanging on it.', img:'hoodie-forest.jpg', url:F.rack2, own:false, isNew:true, sb:'#1a1512', sbc:'#fff'},
+  {k:'main', l:'1', t:"The first site", d:"Hoodie changes colour under your cursor, shop, details, Her teaser.", img:'hoodie-forest.jpg', url:F.main, own:false, sb:'#f0e6e2', sbc:'#111'},
+  {k:'E', l:'E', t:"Simple and elegant", d:"Quiet and classy. Lots of space, a serif font, thin gold lines.", img:'polo-white.jpg', url:'mockups/m2_simple_elegant.html', own:false, sb:'#f7f2ee', sbc:'#111'},
+  {k:'I', l:'I', t:"Simple 2: clean white", d:"Bright white, big bold words that slide up, photos that wipe in.", img:'hoodie-black.jpg', url:'mockups/m6_simple_white.html', own:false, sb:'#ffffff', sbc:'#111'},
+  {k:'J', l:'J', t:"Simple 3: dark spotlight", d:"One hoodie floating in a soft spotlight.", img:'hoodie-espresso.jpg', url:'mockups/m7_simple_dark.html', own:false, sb:'#0b0a09', sbc:'#fff'},
+  {k:'K', l:'K', t:"The road to Him", d:"Scroll and walk the road from born to Be Him.", img:'worn-by-him.jpg', url:'mockups/m8_roadmap.html', own:false, sb:'#0a0908', sbc:'#fff'},
+  {k:'A', l:'A', t:"Night garage", d:"Parking garage at night. Elevator buttons for a menu.", img:'worn-by-him.jpg', url:F.mock, own:true, sb:'#141518', sbc:'#fff'},
+  {k:'B', l:'B', t:"Swing tags", d:"Everything is a clothing tag.", img:'hoodie-espresso.jpg', url:F.mock, own:true, sb:'#f0e6e2', sbc:'#111'},
+  {k:'C', l:'C', t:"Stitch station", d:"Pick fabric and thread, watch the logo get stitched.", img:'detail-espresso.jpg', url:F.mock, own:true, sb:'#0e0d0c', sbc:'#fff'},
+  {k:'D', l:'D', t:"Group chat", d:"The site is a text chat with the guys.", img:'hoodie-black.jpg', url:F.mock, own:true, sb:'#000000', sbc:'#fff'},
+  {k:'G', l:'G', t:"The coat rack", d:"A clothing rail with the real hoodie photos hanging on it.", img:'polo-white.jpg', url:'mockups/m4_coat_rack.html', own:false, sb:'#f9ede8', sbc:'#111'},
+  {k:'H', l:'H', t:"Coat rack 2", d:"A boutique wall: warm lights, a brass rail, oak floor.", img:'hoodie-forest.jpg', url:'mockups/m5_coat_rack_2.html', own:false, sb:'#1a1512', sbc:'#fff'},
+  {k:'L', l:'L', t:"Dark 1: espresso", d:"Warm dark brown, an elegant serif, the hoodie gently swaying.", img:'hoodie-espresso.jpg', url:'mockups/m9_dark_espresso.html', own:false, sb:'#16100d', sbc:'#fff'},
+  {k:'M', l:'M', t:"Dark 2: midnight green", d:"Near black green, video behind a big HIM.", img:'hoodie-forest.jpg', url:'mockups/m10_dark_midnight.html', own:false, sb:'#0b100e', sbc:'#fff'},
+  {k:'N', l:'N', t:"Dark 3: the studio", d:"A photo studio backdrop that turns the colour of the piece.", img:'hoodie-black.jpg', url:'mockups/m11_dark_studio.html', own:false, sb:'#0e0d0c', sbc:'#fff'},
+  {k:'O', l:'O', t:"Dark 4: lookbook", d:"A giant HIM, then the pieces slide past as you scroll.", img:'hoodie-forest.jpg', url:'mockups/m12_dark_lookbook.html', own:false, sb:'#070707', sbc:'#fff'},
+  {k:'P', l:'P', t:"Cinematic 1: crossfade", d:"Full screen film behind a centred him, clips crossfade.", img:'film-city.jpg', url:'mockups/m13_cinema_crossfade.html', own:false, sb:'#050505', sbc:'#fff'},
+  {k:'Q', l:'Q', t:"Cinematic 2: one film", d:"One unbroken film behind the whole page.", img:'worn-by-him.jpg', url:'mockups/m14_cinema_continuous.html', own:false, sb:'#050505', sbc:'#fff'},
 ];
 
 document.getElementById('grid').innerHTML = V.map((v,i) => `

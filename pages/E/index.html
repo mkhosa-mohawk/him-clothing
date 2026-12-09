@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Him, simple</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f7f2ee; --well:#f0e6e2; --ink:#161311; --soft:#6d625b; --line:#e2d6cf;
+  --gold:#a9823f; --gold-l:#d4a857;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Onest',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.eyebrow{font:500 .72rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s;padding-top:env(safe-area-inset-top)}
+header.on{border-color:var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.hd nav{display:flex;gap:34px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.hd nav a{position:relative;padding:6px 0}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s ease}
+.hd nav a:hover::after{transform:scaleX(1)}
+.logo img{height:34px;width:auto;filter:brightness(0)}
+.hd .right{justify-self:end}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .35s,color .35s}
+.pill:hover{background:var(--ink);color:var(--page)}
+.pill.dark{background:var(--ink);color:var(--page)}
+.pill.dark:hover{background:transparent;color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:72px 0 96px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,7vw,6.4rem);line-height:.98;letter-spacing:-.01em;margin:22px 0 26px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{max-width:30ch;color:var(--soft);font-size:1.06rem;margin-bottom:36px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero figure{position:relative;background:var(--well);aspect-ratio:4/5;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.ready .hero figure img{transform:scale(1)}
+.hero figcaption{position:absolute;left:20px;bottom:18px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+
+/* divider */
+.rule{display:flex;align-items:center;gap:22px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule img{height:22px;width:auto;opacity:.9}
+
+/* sections */
+section{padding:110px 0;scroll-margin-top:60px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;margin-top:14px}
+.head p{color:var(--soft);max-width:34ch}
+
+/* collection */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card .ph{background:var(--well);aspect-ratio:4/5;overflow:hidden;margin-bottom:18px}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.035)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.2}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--soft);font-size:.88rem;margin-top:4px}
+.card .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.card button{margin-top:14px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding:6px 0;min-height:36px}
+.card button:hover{color:var(--gold);border-color:var(--gold)}
+
+/* worn */
+.worn{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+.worn .vid{position:relative;background:#0b0a09;aspect-ratio:9/16;max-height:640px;overflow:hidden;justify-self:center;width:100%;max-width:360px}
+.worn video{width:100%;height:100%;object-fit:cover}
+.worn .vid button{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(247,242,238,.9);display:grid;place-items:center}
+.worn h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.02;margin:16px 0 22px}
+.worn h2 em{color:var(--gold)}
+.worn p{color:var(--soft);max-width:38ch}
+.facts{margin-top:40px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.facts span:last-child{color:var(--soft);text-align:right}
+
+/* films */
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:28px;justify-content:center}
+.films video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0b0a09}
+.films figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:700px){.films{grid-template-columns:1fr;gap:36px}}
+
+/* quote */
+.quote{text-align:center;padding:130px 0}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.05}
+.quote blockquote span{color:var(--gold)}
+.quote cite{display:block;margin-top:26px;font:500 .72rem/1 var(--sans);font-style:normal;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+
+/* detail + her */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.duo > div{position:relative;overflow:hidden;min-height:520px;background:var(--well)}
+.duo .detail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo .detail .cap{position:absolute;left:0;right:0;bottom:0;padding:28px;color:#f7f2ee;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.duo .cap h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.duo .her{background:#efe2df;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.duo .her img{height:74px;width:auto;margin:22px 0}
+.duo .her p{color:var(--soft);max-width:28ch;margin-bottom:26px}
+
+/* access */
+.access{text-align:center}
+.access h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;margin:16px 0 14px}
+.access p{color:var(--soft)}
+.access form{display:flex;max-width:480px;margin:36px auto 0;border-bottom:1px solid var(--ink)}
+.access input{flex:1;min-width:0;background:none;border:0;font:inherit;padding:14px 4px;outline:none;color:var(--ink)}
+.access input::placeholder{color:#9c8f86}
+.access form button{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;padding:0 6px;min-height:48px}
+.access form button:hover{color:var(--gold)}
+.note{margin-top:14px;font-size:.84rem;color:var(--soft);min-height:1.4em}
+
+footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area-inset-bottom));font-size:.84rem;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:26px;filter:brightness(0);opacity:.85}
+footer nav{display:flex;gap:26px}
+
+/* gentle reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{transform:none}}
+
+/* menu (phone) */
+.burger{display:none;width:44px;height:44px;place-items:center}
+.burger i{display:block;width:22px;height:1px;background:var(--ink);box-shadow:0 7px 0 var(--ink)}
+.menu{position:fixed;inset:0;z-index:30;background:var(--page);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 24px 40px}
+.menu .x{align-self:flex-end;width:44px;height:44px;font-size:1.6rem;line-height:1}
+.menu nav{margin-top:40px;display:flex;flex-direction:column;gap:6px}
+.menu nav a{font-family:var(--serif);font-size:2.6rem;line-height:1.3;border-bottom:1px solid var(--line);padding:6px 0}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px 16px}
+  .worn{grid-template-columns:1fr;gap:48px}
+  .duo{grid-template-columns:1fr}
+  .duo > div{min-height:440px}
+}
+@media (max-width:700px){
+  .wrap{width:calc(100% - 40px)}
+  .hd{height:64px;grid-template-columns:auto 1fr auto}
+  .hd nav.left{display:none}
+  .hd .logo{grid-column:1}
+  .hd .right{grid-column:3}
+  .hd .right .pill{display:none}
+  .burger{display:grid}
+  .logo img{height:28px}
+  .hero{grid-template-columns:1fr;gap:36px;padding:28px 0 72px}
+  .hero figure{order:-1;aspect-ratio:1/1.05}
+  .hero h1{margin:16px 0 18px}
+  .hero .acts{flex-direction:column}
+  .hero .acts .pill{justify-content:center;height:50px}
+  section{padding:80px 0}
+  .head{display:block;margin-bottom:32px}
+  .head p{margin-top:12px}
+  .card h3{font-size:1.15rem}
+  .card .meta{flex-direction:column;gap:2px;font-size:.82rem}
+  .quote{padding:90px 0}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <nav class="left" aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#worn">Worn</a>
+      <a href="#her">Her</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="Him, home"><img data-src="logo-him.png" alt="Him"></a>
+    <div class="right">
+      <a class="pill" href="#access">Early access</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="rv">
+      <div class="eyebrow">First drop · Hoodies</div>
+      <h1>He's just <em>Him.</em></h1>
+      <p>Heavyweight hoodies with the name stitched in gold thread. Nothing loud. Nothing to prove.</p>
+      <div class="acts">
+        <a class="pill dark" href="#collection">See the collection</a>
+        <a class="pill" href="#worn">Watch it worn</a>
+      </div>
+    </div>
+    <figure class="rv"><img data-src="hoodie-black.jpg" alt="Black Him hoodie with gold script logo"><figcaption>No. 01 · Black, gold thread</figcaption></figure>
+  </div>
+
+  <div class="wrap rule rv"><img data-src="logo-him.png" alt=""></div>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="eyebrow">The collection</div><h2>Four pieces. <span class="serif" style="font-style:italic">That's it.</span></h2></div>
+        <p>Three hoodies and one polo. Same logo, same quiet confidence.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="worn" style="padding-top:20px">
+    <div class="wrap worn">
+      <div class="vid rv">
+        <video id="vid" data-src="worn-by-him.mp4" poster="" muted loop playsinline autoplay preload="metadata"></video>
+        <button id="vbtn" aria-label="Pause video"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="2" width="3" height="10" fill="#161311"/><rect x="8" y="2" width="3" height="10" fill="#161311"/></svg></button>
+      </div>
+      <div class="rv">
+        <div class="eyebrow">Worn by Him</div>
+        <h2>No poses.<br><em>Just him.</em></h2>
+        <p>The hoodie on a real guy, doing nothing special. That's the point.</p>
+        <div class="facts">
+          <div><span>Fabric</span><span>Heavyweight cotton fleece</span></div>
+          <div><span>Logo</span><span>Embroidered, gold thread</span></div>
+          <div><span>Fit</span><span>Relaxed, drops at the shoulder</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><div><div class="eyebrow">More films</div><h2>Made <span class="serif" style="font-style:italic">after dark.</span></h2></div><p>Out in the city and in the garage. Same quiet idea.</p></div>
+      <div class="films">
+        <figure class="rv"><video data-src="film-garage.mp4" data-poster="film-garage.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Behind the scenes, the garage</figcaption></figure>
+        <figure class="rv"><video data-src="film-city.mp4" data-poster="film-city.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>City at dusk</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote rv">
+    <div class="wrap">
+      <blockquote>Quiet. Certain. <span>Him.</span></blockquote>
+      <cite>The whole idea</cite>
+    </div>
+  </div>
+
+  <section id="her" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="detail rv">
+        <img data-src="detail-espresso.jpg" alt="Close up of the gold embroidered logo">
+        <div class="cap"><div class="eyebrow" style="color:var(--gold-l)">Up close</div><h3>Every letter stitched, not printed.</h3></div>
+      </div>
+      <div class="her rv">
+        <div class="eyebrow">Coming later</div>
+        <img data-src="logo-her.png" alt="Her">
+        <p>A sister line is on the way. Same thread, made for her.</p>
+        <a class="pill" href="#access">Tell me first</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access">
+    <div class="wrap rv">
+      <div class="eyebrow">Early access</div>
+      <h2>Be first when it drops.</h2>
+      <p>One email when the hoodies are ready. Nothing else.</p>
+      <form id="form" novalidate>
+        <input type="email" id="email" placeholder="Your email" aria-label="Your email" autocomplete="email">
+        <button type="submit">Join</button>
+      </form>
+      <div class="note" id="note" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img data-src="logo-him.png" alt="Him">
+    <nav><a href="#">Instagram</a><a href="#">TikTok</a><a href="#access">Contact</a></nav>
+    <span>© 2026 Him. Sample site.</span>
+  </div>
+</footer>
+
+<div class="menu" id="menu" hidden role="dialog" aria-label="Menu">
+  <button class="x" id="mx" aria-label="Close menu">×</button>
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#worn">Worn</a>
+    <a href="#her">Her</a>
+    <a href="#access">Early access</a>
+  </nav>
+</div>
+
+<script>
+const I = '../../../img/';
+document.querySelectorAll('[data-src]').forEach(el => el.src = I + el.dataset.src);
+document.getElementById('vid').poster = I + 'worn-by-him.jpg';
+document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = I + v.dataset.poster; });
+
+const P = [
+  {n:'Him Hoodie', c:'Black, gold thread', dot:'#111', img:'hoodie-black.jpg', p:'$85'},
+  {n:'Him Hoodie', c:'Espresso, cream thread', dot:'#3b201c', img:'hoodie-espresso.jpg', p:'$85'},
+  {n:'Him Hoodie', c:'Forest, cream thread', dot:'#1f3a2c', img:'hoodie-forest.jpg', p:'$85'},
+  {n:'Him Polo', c:'White, black thread', dot:'#fff', img:'polo-white.jpg', p:'$60'}
+];
+document.getElementById('grid').innerHTML = P.map((x,i) => `
+  <article class="card rv" style="transition-delay:${i*.08}s">
+    <div class="ph"><img src="${I+x.img}" alt="${x.n}, ${x.c}" loading="lazy"></div>
+    <h3>${x.n}</h3>
+    <div class="meta"><span><i class="dot" style="background:${x.dot}"></i>${x.c}</span><span>${x.p} sample</span></div>
+    <button data-pick="${x.c}">Reserve</button>
+  </article>`).join('');
+
+const note = document.getElementById('note'), email = document.getElementById('email');
+document.getElementById('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-pick]'); if (!b) return;
+  note.textContent = 'Picked: ' + b.dataset.pick + '. Add your email below.';
+  document.getElementById('access').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => email.focus({preventScroll:true}), 700);
+});
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  note.textContent = /.+@.+\..+/.test(email.value) ? "You're on the list. (Sample form, nothing is sent yet.)" : 'Please type a full email.';
+});
+
+const vid = document.getElementById('vid'), vb = document.getElementById('vbtn');
+const PAUSE = vb.innerHTML, PLAY = '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2l8 5-8 5z" fill="#161311"/></svg>';
+vb.onclick = () => { if (vid.paused) { vid.play(); vb.innerHTML = PAUSE; vb.ariaLabel = 'Pause video'; } else { vid.pause(); vb.innerHTML = PLAY; vb.ariaLabel = 'Play video'; } };
+
+const menu = document.getElementById('menu');
+document.getElementById('burger').onclick = () => menu.hidden = false;
+document.getElementById('mx').onclick = () => menu.hidden = true;
+menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.hidden = true);
+
+const hd = document.getElementById('hd');
+addEventListener('scroll', () => hd.classList.toggle('on', scrollY > 10), {passive:true});
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+requestAnimationFrame(() => document.body.classList.add('ready'));
+</script>
+<script>/* multi-page: section links open real pages */
+(function(){const K='E';
+if(K.length===1&&'ABCD'.includes(K)&&!/^#[A-D]-/.test(location.hash))history.replaceState(null,'','#'+K+'-'+(innerWidth<=620?'phone':'desk'));
+const MAP=[[/^(shop|collection|drop|pieces|studio|walk|details|rack|products?)$/,'shop.html'],[/^(story|her|road|about)$/,'story.html'],[/^(film|films|worn|look|lookbook|video)$/,'film.html'],[/^(join|access|contact)$/,'contact.html']];
+const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/^(story|our story)/i,'story.html'],[/^(film|watch)/i,'film.html'],[/^(contact|early access)/i,'contact.html']];
+function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
+ if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
+  document.head.appendChild(s);document.body.appendChild(d)}}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
+</html>

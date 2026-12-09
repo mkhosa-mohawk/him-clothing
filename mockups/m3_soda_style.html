@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Him, spinning hoodie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#15110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;700&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+:root{
+  --bg-inner:#3a2e25; --bg-mid:#17120f; --bg-outer:#060504;
+  --acc:#f3dfb0; --acc-ink:#1a140c; --th:#e0b865;
+  --text:#fff; --muted:rgba(255,255,255,.7);
+  --glass-bg:rgba(255,255,255,.06); --glass-border:rgba(255,255,255,.14);
+  --script:'Great Vibes',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(circle at center,var(--bg-inner) 0%,var(--bg-mid) 50%,var(--bg-outer) 100%);color:var(--text);font-family:'Inter',sans-serif;overflow:hidden;height:100vh;height:100svh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block}
+
+/* glints rise from the bottom (the "bubbles") */
+#glints{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glint{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--th) 0%,rgba(255,255,255,0) 70%)}
+@keyframes up{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.55}90%{opacity:.55}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
+
+/* header */
+.header{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:max(1.6rem,calc(env(safe-area-inset-top) + .8rem)) 4% 1rem}
+.logo img{height:34px;width:auto}
+.nav{display:flex;gap:.5rem;padding:.4rem;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.15),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav a{font:500 .85rem 'Manrope',sans-serif;color:var(--muted);text-decoration:none;padding:.5rem 1.2rem;border-radius:100px;transition:.3s}
+.nav a:hover,.nav a.on{background:var(--acc);color:var(--acc-ink)}
+.contact-btn{background:rgba(0,0,0,.5);color:#fff;padding:.9rem 2rem;border-radius:100px;font-weight:600;font-size:.85rem;transition:.3s}
+.contact-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-2px)}
+
+/* hero */
+.hero{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;padding:5rem 4% 0}
+.hero-content{position:relative;display:flex;justify-content:space-between;align-items:stretch;width:100%;height:100%}
+.main-title,.side-title{font-family:var(--script);font-weight:400;font-size:clamp(5rem,10vw,11rem);line-height:.8;white-space:nowrap}
+.main-title em,.side-title em{font-style:normal;color:var(--acc)}
+.hero-left{display:flex;flex-direction:column;height:100%;padding:5rem 0 4rem;gap:2rem;z-index:100}
+.description{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:400px}
+.description b{color:#fff;font-weight:600}
+.primary-btn{white-space:nowrap;display:flex;align-items:center;gap:1.5rem;background:rgba(0,0,0,.5);color:#fff;padding:.4rem .4rem .4rem 1.5rem;border-radius:100px;font-weight:700;width:fit-content;transition:.3s}
+.primary-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-3px)}
+.plus{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:1.4rem;font-weight:900;line-height:1;padding-bottom:2px}
+.badge{display:flex;align-items:center;gap:1rem;margin-top:auto}
+.badge .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--glass-bg);border:1px solid var(--glass-border)}
+.badge .ic img{width:30px;height:auto}
+.badge small{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.badge span{font-size:.85rem;font-weight:600}
+
+/* centre: the hoodie plate, tilts with the cursor */
+.hero-center{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;pointer-events:none;animation:fadeIn 1.5s ease-out .3s forwards,float 6s ease-in-out infinite;background:radial-gradient(circle at center,rgba(255,220,160,.1) 0%,transparent 70%)}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.persp{perspective:1400px;margin-top:1.5rem}
+.plate{position:relative;width:min(30vw,380px);aspect-ratio:3/4.1;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18)}
+.face.front{background:#f0e6e2}
+.face.front img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.12)}
+.face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 35%,rgba(0,0,0,.14) 100%);pointer-events:none}
+.face.back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 38%,#2b241e,#0b0a09);display:grid;place-items:center}
+.face.back img{width:62%;height:auto;opacity:.95}
+
+/* floating thread bits */
+.fl-wrap{position:absolute;inset:0;pointer-events:none;transition:transform .1s ease-out}
+.fl-wrap.fg{z-index:110}.fl-wrap.bg{z-index:0}.fl-wrap.far{z-index:-1}
+.fl{position:absolute;color:var(--th);filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transition:color .8s}
+.fl svg{width:100%;height:100%;display:block;overflow:visible}
+.far .fl{filter:none}
+
+/* right column */
+.hero-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;height:100%;padding:6.5rem 0 4rem;width:470px;z-index:100;pointer-events:none}
+.carousel{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-end;pointer-events:auto}
+.cards{display:flex;gap:.9rem}
+.card{position:relative;width:118px;padding:4.4rem .8rem 1rem;border-radius:26px;text-align:center;cursor:pointer;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.4s cubic-bezier(.175,.885,.32,1.275)}
+.card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.card.on{border-color:var(--acc)}
+.card .th{position:absolute;left:50%;top:-2.8rem;width:92px;height:112px;margin-left:-46px;border-radius:46px 46px 14px 14px;overflow:hidden;background:#f0e6e2;box-shadow:0 18px 30px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.15)}
+.card:hover .th{transform:translateY(-14px) rotate(-8deg) scale(1.08)}
+.card b{display:block;font-size:.78rem;font-weight:600}
+.card span{display:block;font-size:.7rem;color:var(--muted)}
+.arrows{display:flex;gap:.8rem}
+.arrows button{width:38px;height:38px;border-radius:50%;background:var(--glass-bg);border:1px solid var(--glass-border);display:grid;place-items:center;transition:.3s}
+.arrows button:hover{background:rgba(255,255,255,.12)}
+.side-title{align-self:flex-end}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:200;padding:.8rem 1.3rem;border-radius:100px;background:rgba(0,0,0,.75);border:1px solid var(--glass-border);font-size:.85rem;transition:.4s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .hero-right{width:auto}
+  .plate{width:min(38vw,340px)}
+}
+@media (max-width:760px){
+  .logo img{height:28px}
+  .contact-btn{padding:.7rem 1.2rem}
+  .hero{padding:0 1.25rem}
+  .hero-content{flex-direction:column;justify-content:flex-start;align-items:center}
+  .hero-left{height:auto;padding:calc(env(safe-area-inset-top) + 4.6rem) 0 0;gap:.8rem;align-items:center;text-align:center}
+  .main-title{font-size:4rem;line-height:.85}
+  .description{font-size:.95rem;max-width:300px}
+  .description br,.badge{display:none}
+  .cta-group{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 1.1rem);transform:translateX(-50%)}
+  .primary-btn{padding-left:1.6rem}
+  .persp{margin-top:3rem}
+  .plate{width:min(58vw,230px)}
+  .hero-right{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 5.2rem);width:auto;padding:0;align-items:center;height:auto}
+  .carousel{align-items:center;gap:1rem}
+  .cards{gap:.7rem}
+  .card{width:100px;padding:3.6rem .5rem .8rem}
+  .card .th{width:74px;height:90px;margin-left:-37px;top:-2.4rem}
+  .side-title{display:none}
+  .arrows{display:none}
+}
+@media (max-height:700px) and (min-width:761px){
+  .hero-left{padding:3.5rem 0 2.5rem;gap:1.2rem}
+  .hero-right{padding:5.5rem 0 2.5rem}
+  .main-title,.side-title{font-size:clamp(4rem,8vw,8rem)}
+}
+</style>
+</head>
+<body>
+<div id="glints"></div>
+
+<header class="header">
+  <a class="logo" href="#" aria-label="Him"><img id="lg" alt="Him"></a>
+  <nav class="nav" aria-label="Main"><a class="on" href="#">Home</a><a href="#">Collection</a><a href="#">Worn</a><a href="#">Her</a><a href="#">Contact</a></nav>
+  <button class="contact-btn" data-toast="Early access is a sample for now. Nothing is sent.">Early access</button>
+</header>
+
+<main class="hero">
+  <div class="hero-content" id="hc">
+    <div class="fl-wrap far" id="far"></div>
+
+    <div class="hero-left">
+      <h1 class="main-title">Quiet<br><em>Certain</em></h1>
+      <p class="description" id="desc">Heavyweight fleece. <b>Black</b> with gold thread. <br>Nothing loud, nothing to prove, <br>just the name on the chest.</p>
+      <div class="cta-group"><button class="primary-btn" data-toast="Sample only. Nothing is sent yet.">Get early access <span class="plus">+</span></button></div>
+      <div class="badge"><div class="ic"><img id="bg1" alt=""></div><div><small>WORN BY</small><span>Him, drop 01 · 2026</span></div></div>
+    </div>
+
+    <div class="fl-wrap bg" id="bgw"></div>
+
+    <div class="hero-center" id="hcen">
+      <div class="persp">
+        <div class="plate" id="plate">
+          <div class="face front"><img id="pimg" alt="Him hoodie"></div>
+          <div class="face back"><img id="pback" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fl-wrap fg" id="fgw"></div>
+
+    <div class="hero-right">
+      <div class="carousel">
+        <div class="cards" id="cards"></div>
+        <div class="arrows"><button id="pv" aria-label="Previous colour">←</button><button id="nx" aria-label="Next colour">→</button></div>
+      </div>
+      <h2 class="side-title">Softly<br><em>Stitched</em></h2>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const I = location.pathname.includes('/mockups/') ? '../img/' : 'img/';
+document.getElementById('lg').src = I + 'logo-him.png';
+document.getElementById('bg1').src = I + 'logo-him.png';
+document.getElementById('pback').src = I + 'logo-him.png';
+
+const COL = [
+  {id:'black',   n:'Black',    th:'#e0b865', thn:'gold',   img:'hoodie-black.jpg',    bg:['#3a2e25','#17120f','#060504']},
+  {id:'espresso',n:'Espresso', th:'#e8a67a', thn:'cream',  img:'hoodie-espresso.jpg', bg:['#7a4535','#3a1d16','#120806']},
+  {id:'forest',  n:'Forest',   th:'#a8d5b0', thn:'cream',  img:'hoodie-forest.jpg',   bg:['#1f6a4a','#0f3a28','#04120c']}
+];
+const SHAPES = [
+ '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="44" fill="currentColor" fill-opacity=".18"/><circle cx="50" cy="50" r="30"/><g fill="currentColor" stroke="none"><circle cx="42" cy="42" r="4.5"/><circle cx="58" cy="42" r="4.5"/><circle cx="42" cy="58" r="4.5"/><circle cx="58" cy="58" r="4.5"/></g></svg>',
+ '<svg viewBox="0 0 100 100"><rect x="24" y="10" width="52" height="12" rx="4" fill="#e9dcc8"/><rect x="24" y="78" width="52" height="12" rx="4" fill="#e9dcc8"/><rect x="33" y="22" width="34" height="56" fill="currentColor"/><g stroke="rgba(0,0,0,.22)" stroke-width="2.5"><path d="M33 32h34M33 42h34M33 52h34M33 62h34M33 72h34"/></g></svg>',
+ '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="50" rx="42" ry="22" transform="rotate(-25 50 50)"/><ellipse cx="50" cy="50" rx="34" ry="17" transform="rotate(-25 50 50)" opacity=".8"/><ellipse cx="50" cy="50" rx="26" ry="12" transform="rotate(-25 50 50)" opacity=".6"/><path d="M78 70c8 10 14 14 20 12" opacity=".8"/></svg>',
+ '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M16 86L80 18"/><ellipse cx="76" cy="22" rx="3.5" ry="9" transform="rotate(43 76 22)" fill="#111"/><path d="M82 14c12-8 14 8 2 14s-10 20 6 24" opacity=".85"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M30 8h40a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="currentColor" fill-opacity=".9"/><circle cx="50" cy="22" r="6" fill="#111" fill-opacity=".7"/><path d="M36 50h28M36 62h20" stroke="#111" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 100 100"><path d="M50 4L59 41 96 50 59 59 50 96 41 59 4 50 41 41Z" fill="currentColor"/></svg>'
+];
+/* fg: big ones that float over text; bg: behind the hoodie; far: faint and far away */
+const FG = [[25,30,110],[60,42,64],[30,62,120],[15,48,84],[75,20,76],[45,75,100]];
+const BG = [[15,40,52],[50,55,46],[80,35,50]];
+const FAR = [[10,15,54],[40,80,120],[70,75,70],[85,20,100]];
+function build(id, list, cls, off){ const w = document.getElementById(id);
+  list.forEach((p,i) => { const d = document.createElement('div'); d.className = 'fl ' + cls;
+    const k = innerWidth < 760 ? .6 : 1;
+    d.style.cssText = `top:${p[0]}%;left:${p[1]}%;width:${p[2] * k}px;height:${p[2] * k}px`;
+    d.dataset.shape = (i + off) % 6; d.innerHTML = SHAPES[d.dataset.shape]; w.appendChild(d); }); }
+build('fgw', FG, 'b', 0); build('bgw', BG, 'b2', 2); build('far', FAR, 'leaf', 4);
+document.querySelectorAll('.bg .fl').forEach(e => e.style.opacity = .7);
+document.querySelectorAll('.far .fl').forEach((e,i) => e.style.opacity = [.35,.25,.35,.3][i]);
+const items = [...document.querySelectorAll('.fg .fl, .bg .fl')], leaves = [...document.querySelectorAll('.far .fl')];
+items.forEach(b => { b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360; b.dataset.baseX = 0; b.dataset.baseY = 0; });
+
+const cardsEl = document.getElementById('cards');
+cardsEl.innerHTML = COL.map((c,i) => `<div class="card${i ? '' : ' on'}" data-i="${i}" role="button" tabindex="0" aria-label="${c.n} hoodie"><div class="th"><img src="${I+c.img}" alt=""></div><b>${c.n}</b><span>$85 sample</span></div>`).join('');
+const cards = [...document.querySelectorAll('.card')], plate = document.getElementById('plate'), pimg = document.getElementById('pimg'), persp = document.querySelector('.persp');
+pimg.src = I + COL[0].img;
+let cur = 0, isSwitching = false, spin = 0;
+
+function apply(i){
+  const c = COL[i]; cur = i;
+  document.documentElement.style.setProperty('--th', c.th);
+  pimg.src = I + c.img;
+  document.getElementById('desc').innerHTML = `Heavyweight fleece. <b>${c.n}</b> with ${c.thn} thread. <br>Nothing loud, nothing to prove, <br>just the name on the chest.`;
+  cards.forEach((k, j) => k.classList.toggle('on', j === i));
+}
+function switchTo(i){
+  if (isSwitching || i === cur) return; isSwitching = true;
+  const c = COL[i];
+  if (!window.gsap) { apply(i); document.body.style.setProperty('--bg-inner', c.bg[0]); document.body.style.setProperty('--bg-mid', c.bg[1]); document.body.style.setProperty('--bg-outer', c.bg[2]); isSwitching = false; return; }
+  gsap.to(document.body, {'--bg-inner': c.bg[0], '--bg-mid': c.bg[1], '--bg-outer': c.bg[2], duration: 1.5, ease: 'power2.inOut'});
+  const o = {val: 0, blur: 0};
+  gsap.to(o, {val: 360, blur: 14, duration: .6, ease: 'power2.in',
+    onUpdate: () => { spin = o.val; persp.style.filter = `blur(${o.blur}px)`; },
+    onComplete: () => {
+      apply(i);
+      gsap.to(o, {val: 720, blur: 0, duration: 1.5, ease: 'back.out(0.7)',
+        onUpdate: () => { spin = o.val; persp.style.filter = `blur(${o.blur}px)`; },
+        onComplete: () => { spin = 0; persp.style.filter = 'none'; }});
+    }});
+  let done = 0;
+  items.forEach(b => {
+    const bw = b.offsetWidth / 2, bh = b.offsetHeight / 2;
+    const cx = innerWidth / 2 - b.offsetLeft - bw, cy = innerHeight / 2 - b.offsetTop - bh;
+    const a = parseFloat(b.dataset.angle) || 0, bx = parseFloat(b.dataset.baseX) || 0, by = parseFloat(b.dataset.baseY) || 0;
+    const nx = (Math.random() - .5) * 200, ny = (Math.random() - .5) * 200;
+    gsap.set(b, {rotation: a, x: bx, y: by});
+    gsap.timeline()
+      .to(b, {x: cx, y: cy, rotation: a + 45, scale: .1, opacity: 0, duration: .5, ease: 'power2.in',
+        onComplete: () => { b.dataset.shape = (+b.dataset.shape + 1 + i) % 6; b.innerHTML = SHAPES[b.dataset.shape]; }})
+      .to(b, {duration: .3})
+      .to(b, {x: nx, y: ny, rotation: a + 90, scale: 1, opacity: b.classList.contains('b2') ? .7 : 1, duration: .9, ease: 'back.out(1.5)',
+        onComplete: () => { b.dataset.angle = a + 90; b.dataset.baseX = nx; b.dataset.baseY = ny; b.dataset.rx = 0; b.dataset.ry = 0; if (++done === items.length) isSwitching = false; }});
+  });
+}
+cards.forEach(k => { k.addEventListener('click', () => switchTo(+k.dataset.i)); k.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTo(+k.dataset.i); } }); });
+document.getElementById('nx').onclick = () => switchTo((cur + 1) % COL.length);
+document.getElementById('pv').onclick = () => switchTo((cur + COL.length - 1) % COL.length);
+
+const toast = document.getElementById('toast'); let tt;
+document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', () => { toast.textContent = b.dataset.toast; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2600); }));
+
+/* cursor */
+let mouse = {x: 0, y: 0, px: -999, py: -999}, cm = {x: 0, y: 0};
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; mouse.px = e.clientX; mouse.py = e.clientY; });
+addEventListener('pointerleave', () => { mouse.px = mouse.py = -999; });
+const fgw = document.getElementById('fgw'), bgw = document.getElementById('bgw'), far = document.getElementById('far');
+function animate(){
+  const t = Date.now() * .001;
+  cm.x += (mouse.x - cm.x) * .05; cm.y += (mouse.y - cm.y) * .05;
+  plate.style.transform = `rotateY(${cm.x * 34 + spin}deg) rotateX(${-cm.y * 20}deg)`;
+  fgw.style.transform = `translate(${cm.x * 60}px,${cm.y * 60}px)`;
+  bgw.style.transform = `translate(${cm.x * -30}px,${cm.y * -30}px)`;
+  far.style.transform = `translate(${cm.x * -15}px,${cm.y * -15}px)`;
+  if (!isSwitching) items.forEach((b, i) => {
+    const r = b.getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top + r.height / 2;
+    const dx = mouse.px - bx, dy = mouse.py - by, d = Math.hypot(dx, dy) || 1;
+    let tx = 0, ty = 0, sm = 1;
+    if (d < 400) { const f = (400 - d) / 400; tx = dx / d * f * -80; ty = dy / d * f * -80; sm = 1 + f * 5; }
+    let rx = +b.dataset.rx || 0, ry = +b.dataset.ry || 0, a = +b.dataset.angle || 0, ox = +b.dataset.baseX || 0, oy = +b.dataset.baseY || 0;
+    rx += (tx - rx) * .1; ry += (ty - ry) * .1; a += .2 * sm;
+    b.dataset.rx = rx; b.dataset.ry = ry; b.dataset.angle = a;
+    const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9], ph = (t + i * .7) * (Math.PI * 2 / dur);
+    b.style.transform = `translate(${rx + ox}px,${ry + oy + Math.sin(ph) * 15}px) rotate(${a + Math.cos(ph) * 6}deg)`;
+  });
+  leaves.forEach((l, i) => { const dur = 10 + i * 2, ph = (t + i * 1.2) * (Math.PI * 2 / dur);
+    l.style.transform = `translate(${Math.cos(ph * .5) * 15}px,${Math.sin(ph) * 20}px) rotate(${Math.sin(ph * .3) * 15}deg)`; });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* glints */
+const gl = document.getElementById('glints');
+setInterval(() => {
+  const g = document.createElement('div'); g.className = 'glint';
+  const s = Math.random() * 14 + 5; g.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;bottom:-30px;opacity:${Math.random() * .4 + .2};animation:up ${Math.random() * 6 + 4}s linear forwards`;
+  gl.appendChild(g); setTimeout(() => g.remove(), 10500);
+}, 400);
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Him, the studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0c;--txt:#f1ebe4;--soft:#9b928a;--line:rgba(241,235,228,.12);--gold:#d4a857;--bd:#3a3734;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:300 16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+.k{font-size:.7rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top)}
+.hd{display:flex;justify-content:space-between;align-items:center;height:74px}
+.hd img{height:28px}
+.hd a.s{font-size:.82rem;color:var(--soft);transition:color .3s}
+.hd a.s:hover{color:var(--txt)}
+
+/* intro */
+.intro{min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 24px 40px}
+.intro h1{font-size:clamp(3rem,8vw,7rem);line-height:.95}
+.intro h1 span{display:inline-block;opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.intro h1 span:nth-child(2){transition-delay:.15s}
+.intro h1 em{color:var(--gold)}
+.intro p{margin-top:20px;color:var(--soft);max-width:34ch;opacity:0;transition:opacity 1s var(--ease) .5s}
+.go .intro h1 span{opacity:1;transform:none}.go .intro p{opacity:1}
+.intro .go-down{margin-top:36px;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.88rem;opacity:0;transition:opacity 1s var(--ease) .7s,box-shadow .3s}
+.go .intro .go-down{opacity:1}
+.intro .go-down:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* THE STUDIO: backdrop like a photo shoot, colour follows the piece */
+.studio{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--bd);transition:background-color 1s var(--ease)}
+.studio .wall{position:absolute;inset:0;background:
+  radial-gradient(ellipse 55% 45% at 50% 34%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%),
+  linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 58%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.45))}
+.studio .floor{position:absolute;left:-10%;right:-10%;bottom:-38%;height:72%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.06),rgba(0,0,0,.35) 70%)}
+.studio .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.studio .vig{position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.55);pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;width:min(440px,62vh);aspect-ratio:525/642;transform:translate(-50%,-54%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease);filter:drop-shadow(0 34px 30px rgba(0,0,0,.45))}
+.stage img.on{opacity:1;transform:none}
+.stage .sh{position:absolute;left:16%;right:16%;bottom:-5%;height:7%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 70%);filter:blur(4px)}
+.stage .soon{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:rgba(255,255,255,.75);font-size:.9rem}
+.stage.empty .soon{display:grid}
+.tabs{position:absolute;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:2;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:40px;padding:0 18px;border-radius:999px;font-size:.86rem;font-weight:400;color:rgba(255,255,255,.72);transition:background .35s,color .35s}
+.tabs button.on{background:var(--txt);color:#111;font-weight:500}
+.panel{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2;text-align:center}
+.panel .nm{font-size:clamp(2rem,4vw,3rem);line-height:1}
+.panel .sub{font-size:.85rem;color:rgba(255,255,255,.7)}
+.sw{display:flex;gap:12px}
+.sw button{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:transform .3s,box-shadow .3s}
+.sw button.on{box-shadow:0 0 0 2px rgba(0,0,0,.25),0 0 0 4px var(--txt);transform:scale(1.06)}
+.arrow{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:1.2rem;transition:background .3s}
+.arrow:hover{background:rgba(0,0,0,.45)}
+.arrow.l{left:24px}.arrow.r{right:24px}
+.cap{position:absolute;right:24px;bottom:calc(30px + env(safe-area-inset-bottom));font-size:.72rem;color:rgba(255,255,255,.55);z-index:2;max-width:22ch;text-align:right}
+
+/* details */
+section.pad{padding:120px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.three div{border-top:1px solid var(--line);padding-top:22px}
+.three h3{font-size:1.7rem;margin-bottom:8px}
+.three p{color:var(--soft);font-size:.95rem}
+.join{text-align:center;border-top:1px solid var(--line)}
+.join h2{font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:12px 0 14px}
+.join p{color:var(--soft);margin-bottom:28px}
+.join form{display:flex;max-width:440px;margin:0 auto;border-bottom:1px solid rgba(241,235,228,.3)}
+.join input{flex:1;min-width:0;background:none;border:0;padding:14px 4px;font:inherit;color:var(--txt);outline:none}
+.join form button{color:var(--gold);font-size:.86rem;min-height:48px;padding:0 6px}
+.note{margin-top:14px;min-height:1.5em;font-size:.9rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:.84rem;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .studio{min-height:620px}
+  .stage{width:min(330px,78vw);transform:translate(-50%,-56%)}
+  .arrow{display:none}
+  .cap{display:none}
+  .tabs{gap:0;left:0;right:0;margin:0 auto;width:max-content;transform:none}
+  .tabs button{padding:0 12px;font-size:.8rem}
+  .three{grid-template-columns:1fr;gap:26px}
+  section.pad{padding:80px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="w hd"><a href="#top"><img data-src="logo-him.png" alt="Him"></a><a class="s" href="#join">Early access</a></div></header>
+
+<main id="top">
+  <section class="intro">
+    <div class="k" style="margin-bottom:22px">Drop 01</div>
+    <h1 class="serif"><span>Four pieces.</span> <span><em>One name.</em></span></h1>
+    <p>Step into the studio. Pick a piece, pick a colour, and the whole room changes with it.</p>
+    <a class="go-down" href="#studio">Enter the studio ↓</a>
+  </section>
+
+  <section class="studio" id="studio" aria-label="Pick a piece and colour">
+    <div class="wall"></div><div class="floor"></div><div class="grain"></div><div class="vig"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="stage" id="stage"><div class="sh"></div><div class="soon">Photo coming soon</div></div>
+    <button class="arrow l" id="prev" aria-label="Previous colour">‹</button>
+    <button class="arrow r" id="next" aria-label="Next colour">›</button>
+    <div class="panel"><div class="nm serif" id="nm"></div><div class="sub" id="sub"></div><div class="sw" id="sw" role="group" aria-label="Colour"></div></div>
+    <div class="cap" id="cap"></div>
+  </section>
+
+  <section class="w pad">
+    <div class="three">
+      <div class="rv"><div class="k">01</div><h3 class="serif">Stitched, not printed</h3><p>The name is embroidered on every piece, so it never cracks or peels.</p></div>
+      <div class="rv" style="transition-delay:.1s"><div class="k">02</div><h3 class="serif">Heavy and soft</h3><p>Thick fabric that holds its shape and feels broken in from day one.</p></div>
+      <div class="rv" style="transition-delay:.2s"><div class="k">03</div><h3 class="serif">Small batch</h3><p>A short run of each colour. When it's gone, it's gone.</p></div>
+    </div>
+  </section>
+
+  <section class="w pad join" id="join">
+    <div class="k rv">Early access</div>
+    <h2 class="serif rv">Be first in the room.</h2>
+    <p class="rv">One email when Drop 01 opens. Nothing else.</p>
+    <form id="form" class="rv" novalidate><input type="email" id="email" placeholder="Your email" aria-label="Your email" autocomplete="email"><button type="submit">Join →</button></form>
+    <div class="note" id="note" aria-live="polite"></div>
+  </section>
+</main>
+<footer><div class="w"><span>© 2026 Him. Sample site.</span><span>Instagram · TikTok</span></div></footer>
+
+<script>
+const I = '../../../img/';
+document.querySelectorAll('[data-src]').forEach(e => e.src = I + e.dataset.src);
+
+/* pieces and colours. bd = backdrop colour (a lighter tone of the piece so it still stands out) */
+const COL = {black:['Black','#151311','#47433f'], espresso:['Espresso','#3b201c','#6a4033'], forest:['Forest','#1f3a2c','#3c6650']};
+const PIECES = [
+  {id:'hoodie', name:'Hoodie', price:85, file:'cut-hoodie-', real:true},
+  {id:'zip', name:'Zip-up', price:95, file:'gen/zip-'},
+  {id:'polo', name:'Polo', price:65, file:'gen/polo-'},
+  {id:'tee', name:'T-shirt', price:45, file:'gen/tee-'}
+];
+const CK = Object.keys(COL);
+let pi = 0, ci = 0;
+const stage = document.getElementById('stage'), studio = document.getElementById('studio');
+PIECES.forEach(p => CK.forEach(c => { const im = document.createElement('img'); im.dataset.k = p.id + '-' + c; im.alt = 'Him ' + p.name + ', ' + COL[c][0]; im.loading = 'lazy'; im.src = I + p.file + c + '.png'; im.onerror = () => { im.dataset.missing = 1; if (im.classList.contains('on')) stage.classList.add('empty'); }; stage.appendChild(im); }));
+document.getElementById('tabs').innerHTML = PIECES.map((p, i) => `<button role="tab" data-i="${i}">${p.name}</button>`).join('');
+document.getElementById('sw').innerHTML = CK.map((c, i) => `<button data-i="${i}" aria-label="${COL[c][0]}" style="background:${COL[c][1]}"></button>`).join('');
+function show(){
+  const p = PIECES[pi], c = CK[ci], key = p.id + '-' + c;
+  stage.querySelectorAll('img').forEach(im => im.classList.toggle('on', im.dataset.k === key));
+  const cur = stage.querySelector(`img[data-k="${key}"]`); stage.classList.toggle('empty', !!(cur && cur.dataset.missing));
+  studio.style.setProperty('--bd', COL[c][2]);
+  document.querySelectorAll('#tabs button').forEach((b, i) => b.classList.toggle('on', i === pi));
+  document.querySelectorAll('#sw button').forEach((b, i) => b.classList.toggle('on', i === ci));
+  document.getElementById('nm').textContent = COL[c][0] + ' ' + p.name.toLowerCase();
+  document.getElementById('sub').textContent = (c === 'black' ? 'Gold thread' : 'Cream thread') + ' · $' + p.price + ' sample';
+  document.getElementById('cap').textContent = p.real ? 'Real product photo' : 'AI sample photo, real piece coming';
+}
+document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { pi = +b.dataset.i; show(); } };
+document.getElementById('sw').onclick = e => { const b = e.target.closest('button'); if (b) { ci = +b.dataset.i; show(); } };
+document.getElementById('prev').onclick = () => { ci = (ci + CK.length - 1) % CK.length; show(); };
+document.getElementById('next').onclick = () => { ci = (ci + 1) % CK.length; show(); };
+/* swipe on phones */
+let sx = null; studio.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+studio.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { ci = (ci + (dx < 0 ? 1 : CK.length - 1)) % CK.length; show(); } sx = null; });
+show();
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+const note = document.getElementById('note'), email = document.getElementById('email');
+document.getElementById('form').onsubmit = e => { e.preventDefault(); note.textContent = /.+@.+\..+/.test(email.value) ? "You're on the list. (Sample, nothing is sent.)" : 'Please type a full email.'; };
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 80));
+</script>
+<script>/* multi-page: section links open real pages */
+(function(){const K='N';
+if(K.length===1&&'ABCD'.includes(K)&&!/^#[A-D]-/.test(location.hash))history.replaceState(null,'','#'+K+'-'+(innerWidth<=620?'phone':'desk'));
+const MAP=[[/^(shop|collection|drop|pieces|studio|walk|details|rack|products?)$/,'shop.html'],[/^(story|her|road|about)$/,'story.html'],[/^(film|films|worn|look|lookbook|video)$/,'film.html'],[/^(join|access|contact)$/,'contact.html']];
+const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/^(story|our story)/i,'story.html'],[/^(film|watch)/i,'film.html'],[/^(contact|early access)/i,'contact.html']];
+function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
+ if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
+  document.head.appendChild(s);document.body.appendChild(d)}}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
+</html>
