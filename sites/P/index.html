@@ -111,7 +111,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header id="hd"><div class="w hd"><a class="mark" href="#top">him</a><nav><a href="#film">Film</a><a href="#pieces">Pieces</a><a class="j" href="#join">Join</a></nav></div></header>
+<header id="hd"><div class="w hd"><a class="mark" href="#top">him</a><nav><a href="#film">Videos</a><a href="#pieces">Pieces</a><a class="j" href="#join">Join</a></nav></div></header>
 
 <main id="top">
   <!-- OPENING: clips crossfade behind the word -->
@@ -130,7 +130,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
   <section class="reel" id="film">
     <div class="pin">
-      <div class="w head"><h2>The film</h2><span class="k">Scroll</span></div>
+      <div class="w head"><h2>The videos</h2><span class="k">Scroll</span></div>
       <div class="track" id="track"></div>
     </div>
   </section>
@@ -283,7 +283,7 @@ const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/
 function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
  document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
  if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
-  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Videos</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
   const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
   document.head.appendChild(s);document.body.appendChild(d)}}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
