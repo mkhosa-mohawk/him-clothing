@@ -149,7 +149,7 @@ function open(i){
   cur = (i + V.length) % V.length; const v = V[cur];
   document.getElementById('vt').textContent = (v.l === '1' ? '' : v.l + '. ') + v.t;
   const m = mode === 'desk' ? 'desk' : (small() ? 'full' : 'phone');
-  const src = v.own ? F.mock + '#' + v.k + '-' + mode : v.url;
+  const src = v.own ? F.mock + '?v=2#' + v.k + '-' + mode : v.url + '?v=2';
   stage.className = 'stage ' + (m === 'phone' ? 'ph' : m);
   stage.innerHTML = m === 'phone'
     ? (v.own
