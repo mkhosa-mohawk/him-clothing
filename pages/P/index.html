@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>him</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--txt:#f3efe9;--soft:#8f8a84;--line:rgba(243,239,233,.12);--gold:#d4a857;--ease:cubic-bezier(.2,.7,.1,1);--bd:#47433f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:300 16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:400}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+.k{font-size:.68rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+
+/* ---------- opening: the film ---------- */
+.open{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease-in-out}
+.layer.on{opacity:1}
+.layer .fill{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(46px) brightness(.5) saturate(1.1);display:none}
+.layer.contain .fill{display:block}
+.layer .kb{position:absolute;inset:0;will-change:transform}
+.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(1.6px);transform:scale(1.03)}
+.layer.contain video{object-fit:contain}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.12),rgba(0,0,0,.55) 100%),linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.word h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(5rem,15vw,14rem);line-height:1;letter-spacing:.42em;margin-right:-.42em;color:#fff;opacity:0;filter:blur(14px);text-shadow:0 2px 40px rgba(0,0,0,.35);transition:opacity 2.6s var(--ease),filter 2.6s var(--ease),letter-spacing 3.2s var(--ease),margin 3.2s var(--ease)}
+.go .word h1{opacity:.96;filter:blur(0);letter-spacing:.06em;margin-right:-.06em}
+.cue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:1px;height:46px;background:rgba(255,255,255,.18);overflow:hidden;opacity:0;transition:opacity 1.5s ease 3s}
+.go .cue{opacity:1}
+.cue:after{content:'';position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* ---------- header appears after the opening ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transform:translateY(-110%);transition:transform .7s var(--ease);background:linear-gradient(rgba(5,5,5,.75),rgba(5,5,5,0))}
+header.show{transform:none}
+.hd{display:flex;justify-content:space-between;align-items:center;height:68px}
+.hd .mark{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.5rem;letter-spacing:.04em}
+.hd nav{display:flex;gap:28px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,233,.72)}
+.hd nav a:hover{color:#fff}
+
+/* ---------- statement ---------- */
+.say{min-height:90svh;display:grid;place-items:center;text-align:center;padding:120px 24px}
+.say p{font-family:'Bodoni Moda',serif;font-size:clamp(2.4rem,6.4vw,6rem);line-height:1.05}
+.say p span{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.say p span.in{opacity:1;transform:none}
+.say p em{color:var(--gold)}
+.say .k{margin-top:34px}
+
+/* ---------- film strip: scroll moves it sideways ---------- */
+.reel{position:relative;height:300svh}
+.reel .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.reel .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
+.reel .head h2{font-family:'Bodoni Moda',serif;font-size:clamp(2rem,4vw,3.4rem);line-height:1}
+.track{display:flex;gap:28px;padding-left:max(24px,calc((100vw - 1200px)/2));will-change:transform}
+.shot{flex:none;width:min(30vw,340px);aspect-ratio:9/16;max-height:62svh;position:relative;border-radius:4px;overflow:hidden;background:#111}
+.shot video,.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1s}
+.shot:not(.live) video{filter:grayscale(.6) brightness(.7)}
+.shot.live video{transform:scale(1.04)}
+.shot .cap{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.shot.photo{background:#e9dcd6}
+.shot.photo img{object-fit:cover}
+.end{flex:none;width:38vw;display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(2rem,4vw,3.2rem);color:var(--soft)}
+
+/* ---------- the pieces ---------- */
+.pieces{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--bd);transition:background-color 1s var(--ease)}
+.pieces .glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 38%,rgba(255,255,255,.2),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.5))}
+.pieces .tabs{position:absolute;left:0;right:0;top:calc(96px + env(safe-area-inset-top));margin:0 auto;width:max-content;display:flex;gap:4px;z-index:2}
+.pieces .tabs button{height:40px;padding:0 16px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.pieces .tabs button.on{color:#fff;border-color:#fff}
+.stage{position:absolute;left:50%;top:50%;width:min(420px,58vh);aspect-ratio:525/642;transform:translate(-50%,-50%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease);filter:drop-shadow(0 34px 30px rgba(0,0,0,.45))}
+.stage img.on{opacity:1;transform:none}
+.pieces .foot{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2}
+.pieces .nm{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1}
+.pieces .sub{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.sw{display:flex;gap:12px}
+.sw button{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .3s}
+.sw button.on{box-shadow:0 0 0 2px rgba(0,0,0,.25),0 0 0 4px #fff}
+
+/* ---------- closing film ---------- */
+.close{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.close video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.55);transform:scale(1.04)}
+.close .in{position:relative;padding:0 24px}
+.close h2{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(3.4rem,9vw,8rem);line-height:1;margin-bottom:26px}
+.close form{display:flex;width:min(420px,100%);margin:0 auto;border-bottom:1px solid rgba(255,255,255,.4)}
+.close input{flex:1;min-width:0;background:none;border:0;padding:14px 2px;font:inherit;color:#fff;outline:none}
+.close input::placeholder{color:rgba(255,255,255,.55)}
+.close form button{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;min-height:48px;padding:0 4px}
+.note{margin-top:14px;min-height:1.5em;font-size:.86rem;color:rgba(255,255,255,.7)}
+footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hd nav a:not(.j){display:none}
+  .reel{height:340svh}
+  .shot{width:62vw;max-height:66svh}
+  .end{width:70vw}
+  .stage{width:min(310px,76vw)}
+  .pieces .tabs button{padding:0 10px;font-size:.7rem;letter-spacing:.1em}
+}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w hd"><a class="mark" href="#top">him</a><nav><a href="#film">Film</a><a href="#pieces">Pieces</a><a class="j" href="#join">Join</a></nav></div></header>
+
+<main id="top">
+  <!-- OPENING: clips crossfade behind the word -->
+  <section class="open" id="open" aria-label="him">
+    <div class="layer" id="la"><div class="fill"></div><div class="kb"><video muted playsinline preload="auto"></video></div></div>
+    <div class="layer" id="lb"><div class="fill"></div><div class="kb"><video muted playsinline preload="auto"></video></div></div>
+    <div class="shade"></div><div class="grain"></div>
+    <div class="word"><h1>him</h1></div>
+    <div class="cue" aria-hidden="true"></div>
+  </section>
+
+  <section class="say">
+    <div><p><span>Not</span> <span>the</span> <span>guy.</span><br><span><em>Him.</em></span></p>
+    <div class="k">Drop 01 · Stitched, never printed</div></div>
+  </section>
+
+  <section class="reel" id="film">
+    <div class="pin">
+      <div class="w head"><h2>The film</h2><span class="k">Scroll</span></div>
+      <div class="track" id="track"></div>
+    </div>
+  </section>
+
+  <section class="pieces" id="pieces" aria-label="Pick a piece and colour">
+    <div class="glow"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="stage" id="stage"></div>
+    <div class="foot"><div class="nm" id="nm"></div><div class="sub" id="sub"></div><div class="sw" id="sw"></div></div>
+  </section>
+
+  <section class="close" id="join">
+    <video data-v="film-city" muted playsinline loop preload="none"></video>
+    <div class="in"><h2>be him.</h2>
+      <form id="form" novalidate><input type="email" id="email" placeholder="Your email for Drop 01" aria-label="Your email" autocomplete="email"><button type="submit">Join</button></form>
+      <div class="note" id="note" aria-live="polite"></div></div>
+  </section>
+</main>
+<footer><div class="w"><span>© 2026 him</span><span>Instagram · TikTok</span></div></footer>
+
+<script>
+const I = '../../img/';
+
+/* ===== YOUR FOOTAGE: edit this list to swap clips =====
+   land  = sideways (landscape) file, used on computers
+   port  = tall (portrait) file, used on phones
+   Give one or both. Files go in the img folder.
+   focus = where the subject is ("x% y%"), so a crop keeps them in frame
+   in/out = seconds of the clip to use                                  */
+const CLIPS = [
+  {port:'film-city.mp4',   poster:'film-city.jpg',   focus:'50% 40%', in:0, out:8.5, name:'Dusk'},
+  {port:'worn-by-him.mp4', poster:'worn-by-him.jpg', focus:'50% 35%', in:0, out:4.5, name:'Worn by him'},
+  {port:'film-garage.mp4', poster:'film-garage.jpg', focus:'50% 45%', in:0, out:5.4, name:'The garage'},
+  // {land:'drone-coast.mp4', port:'drone-coast-v.mp4', poster:'drone-coast.jpg', focus:'50% 50%', in:2, out:9, name:'Drone'},
+];
+const XF = 1.8;  // crossfade length in seconds
+const saveData = navigator.connection && navigator.connection.saveData;
+
+/* pick the right file for this screen, and decide crop vs fit */
+const tall = () => innerHeight > innerWidth;
+function pick(c){ return tall() ? (c.port || c.land) : (c.land || c.port); }
+function frame(layer, c){
+  const v = layer.querySelector('video'), f = layer.querySelector('.fill');
+  f.style.backgroundImage = `url(${I + c.poster})`; v.poster = I + c.poster;
+  v.style.objectPosition = c.focus || '50% 50%';
+  const file = pick(c);
+  if (!saveData && v.dataset.file !== file) { v.dataset.file = file; v.src = I + file; }
+  const fit = () => {  // crop only if most of the shot survives; otherwise show it whole on a soft blurred copy
+    const va = (v.videoWidth || 9) / (v.videoHeight || 16), sa = innerWidth / innerHeight;
+    layer.classList.toggle('contain', Math.min(va / sa, sa / va) < .55);
+  };
+  v.onloadedmetadata = fit; fit();
+}
+
+/* crossfade engine: two layers take turns */
+const L = [document.getElementById('la'), document.getElementById('lb')];
+let cur = 0, front = 0, busy = false;
+function show(layer, c){
+  const v = layer.querySelector('video'), kb = layer.querySelector('.kb');
+  try { v.currentTime = c.in || 0; } catch (e) {}
+  v.play().catch(() => {});
+  const life = ((c.out || 8) - (c.in || 0) + XF) * 1000;
+  kb.animate([{transform:'scale(1.0)'}, {transform:'scale(1.07)'}], {duration: life, easing:'linear', fill:'forwards'});
+  layer.classList.add('on');
+}
+function next(){
+  busy = true;
+  const back = 1 - front; cur = (cur + 1) % CLIPS.length;
+  show(L[back], CLIPS[cur]); L[front].classList.remove('on');
+  setTimeout(() => {
+    L[front].querySelector('video').pause();
+    front = back; busy = false;
+    frame(L[1 - front], CLIPS[(cur + 1) % CLIPS.length]);  // quietly load the one after
+  }, XF * 1000);
+}
+function tick(){
+  const v = L[front].querySelector('video'), c = CLIPS[cur];
+  const end = Math.min(c.out || 1e9, v.duration || 1e9);
+  if (!busy && CLIPS.length > 1 && v.currentTime >= end - XF) next();
+  if (saveData && !busy && performance.now() - (tick.t || 0) > 6000) { tick.t = performance.now(); next(); }  // posters only
+  requestAnimationFrame(tick);
+}
+frame(L[0], CLIPS[0]); frame(L[1], CLIPS[1 % CLIPS.length]);
+show(L[0], CLIPS[0]); requestAnimationFrame(tick);
+let lastTall = tall();
+addEventListener('resize', () => { if (tall() !== lastTall) { lastTall = tall(); frame(L[front], CLIPS[cur]); frame(L[1 - front], CLIPS[(cur + 1) % CLIPS.length]); L[front].querySelector('video').play().catch(() => {}); } });
+/* pause the film when it is off screen (saves battery and data) */
+new IntersectionObserver(([e]) => { const v = L[front].querySelector('video'); e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(document.getElementById('open'));
+
+/* header shows after the opening */
+const hd = document.getElementById('hd');
+addEventListener('scroll', () => hd.classList.toggle('show', scrollY > innerHeight * .6), {passive:true});
+
+/* statement words */
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('span').forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 180)); o.unobserve(e.target); } }), {threshold:.4}).observe(document.querySelector('.say p'));
+
+/* film strip: tall cards suit tall footage; the centre one plays */
+const track = document.getElementById('track'), reel = document.getElementById('film');
+track.innerHTML = CLIPS.map((c, i) => `<div class="shot"><video muted playsinline loop preload="none" poster="${I + c.poster}" data-src="${I + (c.port || c.land)}" style="object-position:${c.focus}"></video><div class="cap"><span>0${i + 1}</span><span>${c.name}</span></div></div>`).join('')
+  + ['hoodie-espresso.jpg','hoodie-forest.jpg'].map((p, i) => `<div class="shot photo"><img src="${I + p}" alt="Him hoodie" loading="lazy"><div class="cap" style="color:#3a2a22"><span>0${CLIPS.length + i + 1}</span><span>Still</span></div></div>`).join('')
+  + '<div class="end">More soon.</div>';
+const shots = [...track.querySelectorAll('.shot')];
+function reelMove(){
+  const r = reel.getBoundingClientRect(), span = reel.offsetHeight - innerHeight;
+  const t = Math.max(0, Math.min(1, -r.top / span)), max = track.scrollWidth - innerWidth;
+  track.style.transform = `translateX(${-t * max}px)`;
+  if (r.top > innerHeight || r.bottom < 0) { shots.forEach(s => { const v = s.querySelector('video'); if (v) v.pause(); }); return; }
+  let best = null, bd = 1e9;
+  shots.forEach(s => { const b = s.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - innerWidth / 2); if (d < bd) { bd = d; best = s; } });
+  shots.forEach(s => { const v = s.querySelector('video'), on = s === best; s.classList.toggle('live', on); if (!v) return;
+    if (on && !saveData) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
+}
+addEventListener('scroll', reelMove, {passive:true}); addEventListener('resize', reelMove); reelMove();
+
+/* the pieces: backdrop takes the colour of the piece */
+const COL = {black:['Black','#151311','#47433f'], espresso:['Espresso','#3b201c','#6a4033'], forest:['Forest','#1f3a2c','#3c6650']};
+const PIECES = [{id:'hoodie',name:'Hoodie',price:85,file:'cut-hoodie-'},{id:'zip',name:'Zip-up',price:95,file:'gen/zip-'},{id:'polo',name:'Polo',price:65,file:'gen/polo-'},{id:'tee',name:'T-shirt',price:45,file:'gen/tee-'}];
+const CK = Object.keys(COL); let pi = 0, ci = 0;
+const stage = document.getElementById('stage'), pc = document.getElementById('pieces');
+PIECES.forEach(p => CK.forEach(c => { const im = document.createElement('img'); im.dataset.k = p.id + '-' + c; im.alt = 'him ' + p.name + ', ' + COL[c][0]; im.loading = 'lazy'; im.src = I + p.file + c + '.png'; stage.appendChild(im); }));
+document.getElementById('tabs').innerHTML = PIECES.map((p, i) => `<button data-i="${i}">${p.name}</button>`).join('');
+document.getElementById('sw').innerHTML = CK.map((c, i) => `<button data-i="${i}" aria-label="${COL[c][0]}" style="background:${COL[c][1]}"></button>`).join('');
+function piece(){
+  const p = PIECES[pi], c = CK[ci];
+  stage.querySelectorAll('img').forEach(im => im.classList.toggle('on', im.dataset.k === p.id + '-' + c));
+  pc.style.setProperty('--bd', COL[c][2]);
+  document.querySelectorAll('#tabs button').forEach((b, i) => b.classList.toggle('on', i === pi));
+  document.querySelectorAll('#sw button').forEach((b, i) => b.classList.toggle('on', i === ci));
+  document.getElementById('nm').textContent = COL[c][0].toLowerCase() + ' ' + p.name.toLowerCase();
+  document.getElementById('sub').textContent = '$' + p.price + (pi ? ' · AI sample photo' : ' · real photo');
+}
+document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { pi = +b.dataset.i; piece(); } };
+document.getElementById('sw').onclick = e => { const b = e.target.closest('button'); if (b) { ci = +b.dataset.i; piece(); } };
+piece();
+
+/* closing film loads only when near */
+const cv = document.querySelector('.close video');
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !saveData) { if (!cv.src) { cv.poster = I + cv.dataset.v + '.jpg'; cv.src = I + cv.dataset.v + '.mp4'; } cv.play().catch(() => {}); } else cv.pause(); }, {rootMargin:'200px'}).observe(cv);
+cv.poster = I + cv.dataset.v + '.jpg';
+
+const note = document.getElementById('note'), email = document.getElementById('email');
+document.getElementById('form').onsubmit = e => { e.preventDefault(); note.textContent = /.+@.+\..+/.test(email.value) ? "You're on the list. (Sample, nothing is sent.)" : 'Please type a full email.'; };
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 500));
+</script>
+<script>/* multi-page: section links open real pages */
+(function(){const K='P';
+if(K.length===1&&'ABCD'.includes(K)&&!/^#[A-D]-/.test(location.hash))history.replaceState(null,'','#'+K+'-'+(innerWidth<=620?'phone':'desk'));
+const MAP=[[/^(shop|collection|drop|pieces|studio|walk|details|rack|products?)$/,'shop.html'],[/^(story|her|road|about)$/,'story.html'],[/^(film|films|worn|look|lookbook|video)$/,'film.html'],[/^(join|access|contact)$/,'contact.html']];
+const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/^(story|our story)/i,'story.html'],[/^(film|watch)/i,'film.html'],[/^(contact|early access)/i,'contact.html']];
+function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
+ if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
+  document.head.appendChild(s);document.body.appendChild(d)}}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
+</html>

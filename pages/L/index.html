@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Him, espresso</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16100d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16100d;--bg2:#1f1713;--tile:#2a1f1a;--txt:#efe4d8;--soft:#a8968a;--line:rgba(239,228,216,.12);--gold:#d4a857;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.65 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+.k{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:300;letter-spacing:-.02em}
+
+header{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top);transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(22,16,13,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd{display:flex;justify-content:space-between;align-items:center;height:76px}
+.hd img{height:30px}
+.hd nav{display:flex;gap:34px;font-size:.9rem;color:var(--soft)}
+.hd nav a{position:relative;transition:color .3s}
+.hd nav a:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.hd nav a:hover{color:var(--txt)}
+.hd nav a:hover:after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:110px 0 60px}
+.hero h1{font-size:clamp(3rem,6.6vw,6.4rem);line-height:.98}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.hero h1 .l:nth-child(2) span{transition-delay:.12s}.hero h1 .l:nth-child(3) span{transition-delay:.24s}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.go .hero h1 .l span{transform:none}
+.hero .lead{margin:28px 0 34px;color:var(--soft);max-width:34ch;opacity:0;transform:translateY(14px);transition:1s var(--ease) .6s}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(14px);transition:1s var(--ease) .75s}
+.go .hero .lead,.go .hero .acts{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:var(--txt);color:var(--bg);font-weight:600;font-size:.92rem;transition:background .3s,transform .3s}
+.btn:hover{background:var(--gold);transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);background:none}
+.art{position:relative;aspect-ratio:1/1.08;border-radius:28px;background:radial-gradient(circle at 50% 42%,#4a2f24,#24180f 68%);overflow:hidden;opacity:0;transform:scale(.96);transition:opacity 1.4s var(--ease) .2s,transform 1.6s var(--ease) .2s}
+.go .art{opacity:1;transform:none}
+.art img{position:absolute;left:12%;right:12%;top:9%;width:76%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.art .tag{position:absolute;left:22px;bottom:20px;font-size:.8rem;color:var(--soft)}
+.art .tag b{color:var(--txt);font-weight:500}
+
+/* strip */
+.strip{border-block:1px solid var(--line)}
+.strip .w{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip div div{padding:28px 0;text-align:center;font-size:.92rem;color:var(--soft)}
+.strip div div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font-family:'Fraunces',serif;font-weight:300;font-size:1.6rem;color:var(--txt)}
+
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:46px}
+.head h2,.split h2,.join h2{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.02;margin-top:12px}
+
+/* collection */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.item{position:relative}
+.item .tile{position:relative;aspect-ratio:4/5;border-radius:22px;background:var(--tb,var(--tile));box-shadow:inset 0 0 0 1px var(--edge,transparent);overflow:hidden;transition:background .5s}
+.item .tile:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--c),transparent 70%);opacity:.55;transition:opacity .5s}
+.item .tile img{position:absolute;left:14%;top:10%;width:72%;transition:transform 1s var(--ease);filter:drop-shadow(0 28px 34px rgba(0,0,0,.5))}
+.item:hover .tile img{transform:translateY(-10px) scale(1.04)}
+.item:hover .tile:before{opacity:.9}
+.item .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.item .meta h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.35rem}
+.item .meta span{color:var(--soft);font-size:.9rem}
+.item .add{position:absolute;right:16px;bottom:16px;height:42px;padding:0 18px;border-radius:999px;background:var(--txt);color:var(--bg);font-size:.84rem;font-weight:600;opacity:0;transform:translateY(10px);transition:.45s var(--ease)}
+.item:hover .add{opacity:1;transform:none}
+
+/* detail split */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.pic{border-radius:24px;overflow:hidden;aspect-ratio:5/4}
+.pic img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0px))}
+.split p{color:var(--soft);margin:18px 0 26px;max-width:38ch}
+.list{border-top:1px solid var(--line)}
+.list div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.list span{color:var(--soft)}
+
+/* film */
+.film{background:var(--bg2)}
+.film .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.vid{justify-self:end;width:min(100%,380px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;clip-path:inset(12% 12% 12% 12% round 24px);transition:clip-path 1.4s var(--ease)}
+.vid.in{clip-path:inset(0 0 0 0 round 24px)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.film blockquote{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.15}
+.film blockquote em{color:var(--gold)}
+.film cite{display:block;margin-top:20px;font-style:normal;color:var(--soft);font-size:.9rem}
+
+/* join */
+.join{text-align:center}
+.join p{color:var(--soft);margin:14px auto 30px;max-width:40ch}
+.join form{display:flex;gap:10px;max-width:460px;margin:0 auto}
+.join input{flex:1;min-width:0;height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit;outline:none;transition:border-color .3s}
+.join input:focus{border-color:var(--gold)}
+.note{margin-top:14px;min-height:1.5em;font-size:.9rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:.85rem;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hd nav{display:none}
+  .hero{grid-template-columns:1fr;gap:34px;padding:96px 0 40px;min-height:0}
+  .hero .art{order:-1;aspect-ratio:1/1}
+  .strip .w{grid-template-columns:1fr}
+  .strip div div+div{border-left:0;border-top:1px solid var(--line)}
+  .strip div div{padding:18px 0}
+  section{padding:84px 0}
+  .head{flex-direction:column;align-items:flex-start;margin-bottom:30px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  .item .add{opacity:1;transform:none}
+  .split,.film .w{grid-template-columns:1fr;gap:34px}
+  .vid{justify-self:center}
+  .join form{flex-direction:column}
+  .join .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="w hd"><a href="#top"><img data-src="logo-him.png" alt="Him"></a><nav><a href="#shop">Shop</a><a href="#detail">Detail</a><a href="#film">Film</a><a href="#join">Early access</a></nav></div></header>
+
+<main id="top">
+  <section class="w hero" style="padding-top:110px">
+    <div>
+      <div class="k" style="margin-bottom:22px">Drop 01 · Him</div>
+      <h1 class="serif"><span class="l"><span>Made for</span></span><span class="l"><span>the quiet</span></span><span class="l"><span><em>ones.</em></span></span></h1>
+      <p class="lead">Heavyweight hoodies, finished with the name stitched in thread. No logos shouting. Just him.</p>
+      <div class="acts"><a class="btn" href="#shop">Shop the drop →</a><a class="btn ghost" href="#film">Watch the film</a></div>
+    </div>
+    <div class="art"><img data-src="cut-hoodie-espresso.png" alt="Espresso Him hoodie"><div class="tag"><b>Espresso</b> · cream thread</div></div>
+  </section>
+
+  <div class="strip"><div class="w"><div><b>480 gsm</b>heavyweight fleece</div><div><b>Stitched</b>never printed</div><div><b>150</b>pieces per colour</div></div></div>
+
+  <section class="w" id="shop">
+    <div class="head rv"><div><div class="k">The collection</div><h2 class="serif">Three colours. One name.</h2></div><p style="color:var(--soft);max-width:30ch">Pick the one that sounds like you. Every piece is numbered.</p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="w split" id="detail">
+    <div class="pic rv"><img id="par" data-src="detail-espresso.jpg" alt="Close-up of the embroidered Him logo"></div>
+    <div class="rv">
+      <div class="k">The detail</div>
+      <h2 class="serif">Look close. It's thread.</h2>
+      <p>The name is sewn in, raised and clean, so it lasts as long as the hoodie does.</p>
+      <div class="list"><div>Fabric<span>Cotton fleece, brushed inside</span></div><div>Fit<span>Relaxed, dropped shoulder</span></div><div>Logo<span>Embroidered script</span></div></div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="w">
+      <div class="vid" id="vid"><video data-src="worn-by-him.mp4" data-poster="worn-by-him.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="rv"><div class="k" style="margin-bottom:18px">Worn by Him</div><blockquote>You were never trying to be <em>the guy.</em></blockquote><cite>Shot two floors down, after midnight.</cite></div>
+    </div>
+  </section>
+
+  <section class="w join" id="join">
+    <div class="k rv">Early access</div>
+    <h2 class="serif rv">Be first when it drops.</h2>
+    <p class="rv">One email when Drop 01 opens. Nothing else.</p>
+    <form id="form" class="rv" novalidate><input type="email" id="email" placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="btn" type="submit">Join</button></form>
+    <div class="note" id="note" aria-live="polite"></div>
+  </section>
+</main>
+<footer><div class="w"><span>© 2026 Him. Sample site.</span><span>Instagram · TikTok</span></div></footer>
+
+<script>
+const I = '../../img/';
+document.querySelectorAll('[data-src]').forEach(e => e.src = I + e.dataset.src);
+document.querySelectorAll('[data-poster]').forEach(e => e.poster = I + e.dataset.poster);
+// tile colour matches each hoodie; black gets a lighter charcoal tile, a thin edge and a soft glow so it stands apart from the page
+const P = [['Black', 'Gold thread', 'cut-hoodie-black.png', '#5a554e', '#2e2c29', 'rgba(255,255,255,.10)'], ['Espresso', 'Cream thread', 'cut-hoodie-espresso.png', '#6b3d2d', '#3a2219', 'transparent'], ['Forest', 'Cream thread', 'cut-hoodie-forest.png', '#2f5a42', '#16342a', 'transparent']];
+document.getElementById('grid').innerHTML = P.map((p, i) => `<div class="item rv" style="transition-delay:${i * .1}s"><div class="tile" style="--c:${p[3]};--tb:${p[4]};--edge:${p[5]}"><img src="${I + p[2]}" alt="Him hoodie, ${p[0]}" loading="lazy"><button class="add">Reserve</button></div><div class="meta"><h3>${p[0]}</h3><span>${p[1]} · $85</span></div></div>`).join('');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv,#vid').forEach(e => io.observe(e));
+const hdr = document.getElementById('hdr'), par = document.getElementById('par');
+function onScroll(){ hdr.classList.toggle('solid', scrollY > 40); const r = par.parentElement.getBoundingClientRect(); par.style.setProperty('--py', (-(r.top / innerHeight) * 40 - 20) + 'px'); }
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const note = document.getElementById('note'), email = document.getElementById('email');
+document.getElementById('form').onsubmit = e => { e.preventDefault(); note.textContent = /.+@.+\..+/.test(email.value) ? "You're on the list. (Sample, nothing is sent.)" : 'Please type a full email.'; };
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 80));
+</script>
+<script>/* multi-page: section links open real pages */
+(function(){const K='L';
+if(K.length===1&&'ABCD'.includes(K)&&!/^#[A-D]-/.test(location.hash))history.replaceState(null,'','#'+K+'-'+(innerWidth<=620?'phone':'desk'));
+const MAP=[[/^(shop|collection|drop|pieces|studio|walk|details|rack|products?)$/,'shop.html'],[/^(story|her|road|about)$/,'story.html'],[/^(film|films|worn|look|lookbook|video)$/,'film.html'],[/^(join|access|contact)$/,'contact.html']];
+const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/^(story|our story)/i,'story.html'],[/^(film|watch)/i,'film.html'],[/^(contact|early access)/i,'contact.html']];
+function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
+ if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
+  document.head.appendChild(s);document.body.appendChild(d)}}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
+</html>

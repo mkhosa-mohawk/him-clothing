@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Him, the road</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--txt:#f2ece6;--soft:#8e857c;--dim:#3a342e;--line:#24201c;--gold:#d4a857;--ease:cubic-bezier(.2,.7,.1,1);--p:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.6 'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+
+/* top bar + progress */
+header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);background:linear-gradient(var(--bg) 40%,rgba(10,9,8,0))}
+.hd{display:flex;justify-content:space-between;align-items:center;height:68px;width:min(1180px,100% - 40px);margin:0 auto}
+.hd img{height:28px}
+.where{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.where b{font-weight:500;color:var(--gold)}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(var(--p));background:var(--gold);z-index:31}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 24px 60px;position:relative}
+.hero .mono{color:var(--gold);margin-bottom:22px;opacity:0;transition:opacity 1s var(--ease) .1s}
+.hero h1{font-weight:300;font-size:clamp(2.8rem,7vw,6.2rem);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero p{margin-top:24px;color:var(--soft);max-width:36ch;opacity:0;transition:opacity 1s var(--ease) .9s}
+.go .hero .mono,.go .hero p{opacity:1}
+.go .hero h1 .w{opacity:1;transform:none}
+.cue{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--soft)}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* the road */
+.road{position:relative;width:min(1080px,100% - 40px);margin:0 auto;padding:40px 0 80px}
+.track{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(var(--gold),#f0d49a);transform-origin:top;transform:scaleY(var(--r,0))}
+.walker{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(212,168,87,.18),0 0 30px rgba(212,168,87,.6);transform:translateY(var(--y,0px));z-index:3}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center;min-height:78vh;padding:60px 0}
+.stop .dot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transition:border-color .6s,background .6s,transform .6s var(--ease);z-index:2}
+.stop.on .dot{border-color:var(--gold);background:var(--gold);transform:scale(1.15)}
+.card{opacity:.16;transform:translateX(-30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.stop:nth-child(even) .card{grid-column:2;transform:translateX(30px)}
+.stop.on .card{opacity:1;transform:none}
+.side{opacity:0;transition:opacity 1.1s var(--ease) .15s}
+.stop:nth-child(even) .side{grid-column:1;grid-row:1}
+.stop.on .side{opacity:1}
+.mile{color:var(--gold);margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.mile:after{content:'';flex:0 0 40px;height:1px;background:var(--gold);opacity:.5}
+.card h2{font-weight:400;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.03em;margin-bottom:16px}
+.card p{color:var(--soft);max-width:34ch;font-size:1.02rem}
+.age{font-weight:200;font-size:clamp(5rem,12vw,10rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--dim);transition:-webkit-text-stroke-color .8s}
+.stop.on .age{-webkit-text-stroke-color:#6b5a40}
+.stop:nth-child(odd) .side{text-align:left}
+.stop:nth-child(even) .side{text-align:right}
+.side .ph{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/5;max-width:340px}
+.stop:nth-child(even) .side .ph{margin-left:auto}
+.side .ph video,.side .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35)}
+.stop.on .side .ph video{filter:none;transition:filter 1.2s}
+
+/* the guy, crossed out */
+.strike{position:relative;display:inline-block}
+.strike:after{content:'';position:absolute;left:-4%;right:-4%;top:54%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .6s}
+.stop.on .strike:after{transform:scaleX(1)}
+.quote{margin-top:22px;padding-left:16px;border-left:2px solid var(--gold);color:var(--txt);font-size:1.05rem}
+
+/* finale */
+.him{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.him .glow{position:absolute;left:50%;top:48%;width:min(900px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(212,168,87,.22),rgba(0,0,0,0) 60%);opacity:0;transition:opacity 1.6s}
+.him.on .glow{opacity:1}
+.him .pre{color:var(--soft);font-size:clamp(1.2rem,2.4vw,1.8rem);font-weight:300;opacity:0;transform:translateY(16px);transition:1s var(--ease)}
+.him .pre s{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.him h2{position:relative;font-weight:600;font-size:clamp(5rem,16vw,13rem);line-height:.85;letter-spacing:-.05em;margin:14px 0 8px}
+.him h2 span{display:inline-block;opacity:0;transform:scale(1.4);filter:blur(12px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s var(--ease)}
+.him h2 span:nth-child(2){transition-delay:.12s}.him h2 span:nth-child(3){transition-delay:.24s}.him h2 span:nth-child(4){transition-delay:.36s}.him h2 span:nth-child(n+2){color:var(--gold)}
+.him.on .pre{opacity:1;transform:none}
+.him.on h2 span{opacity:1;transform:none;filter:none}
+.fit{position:relative;width:min(330px,70vw);aspect-ratio:525/642;margin:18px 0 6px;opacity:0;transform:translateY(40px);transition:1.2s var(--ease) .6s}
+.him.on .fit{opacity:1;transform:none}
+.fit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.fit img.on{opacity:1}
+.fit .in{position:absolute;inset:0;animation:fl 7s ease-in-out infinite}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.pick{position:relative;display:flex;gap:8px;margin:12px 0 26px}
+.pick button{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25);transition:box-shadow .3s,transform .3s}
+.pick button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold);transform:scale(1.06)}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:#1a140c;font-weight:600;transition:transform .3s}
+.cta:hover{transform:translateY(-2px)}
+.him small{position:relative;display:block;margin-top:14px;color:var(--soft);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:26px 20px calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:.84rem}
+
+/* phone */
+@media (max-width:820px){
+  .hd{width:calc(100% - 40px)}
+  .where .lbl{display:none}
+  .road{width:calc(100% - 40px);padding:20px 0 40px}
+  .track,.walker{left:11px}
+  .stop{grid-template-columns:1fr;gap:26px;min-height:0;padding:56px 0 56px 44px}
+  .stop .dot{left:11px;top:76px}
+  .stop:nth-child(even) .card,.stop:nth-child(even) .side{grid-column:1;grid-row:auto}
+  .card,.stop:nth-child(even) .card{transform:translateY(20px)}
+  .side,.stop:nth-child(even) .side,.stop:nth-child(odd) .side{text-align:left}
+  .stop:nth-child(even) .side .ph{margin-left:0}
+  .side .ph{max-width:100%;aspect-ratio:4/4.4}
+  .age{font-size:4.6rem}
+  .card p{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header><div class="hd"><a href="#top"><img data-src="logo-him.png" alt="Him"></a><div class="where mono"><span class="lbl">You are at</span><b id="where">Mile 0</b></div></div></header>
+
+<main id="top">
+  <section class="hero">
+    <div class="mono">The road to Him</div>
+    <h1 id="h1">Nobody is born him.</h1>
+    <p>You become him. One quiet mile at a time. Scroll to walk it.</p>
+    <div class="cue mono">Start walking<i></i></div>
+  </section>
+
+  <section class="road" id="road">
+    <div class="track"><div class="fill"></div></div>
+    <div class="walker" id="walker"></div>
+
+    <div class="stop" data-m="Mile 0 · Born">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 0</div><h2>Born.</h2><p>You show up with nothing. No name to protect, nothing to prove. Just a start.</p></div>
+      <div class="side"><div class="age">00</div></div>
+    </div>
+
+    <div class="stop" data-m="Mile 1 · Watching">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 1</div><h2>Watching.</h2><p>You copy the older guys. How they walk, how they talk, what they wear. You think that's what a man looks like.</p></div>
+      <div class="side"><div class="age">12</div></div>
+    </div>
+
+    <div class="stop" data-m="Mile 2 · The guy">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 2</div><h2>Being <span class="strike">the guy.</span></h2><p>Loud. Always posting. Needs the room to notice him. Chasing every look, keeping none of them.</p><div class="quote">Everybody knows the guy. Nobody really knows him.</div></div>
+      <div class="side"><div class="ph"><video data-src="film-city.mp4" data-poster="film-city.jpg" muted loop playsinline preload="metadata"></video></div></div>
+    </div>
+
+    <div class="stop" data-m="Mile 3 · The reset">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 3</div><h2>The reset.</h2><p>Something breaks. A loss, a quiet night, a hard look in the mirror. You stop performing and start asking who you actually are.</p></div>
+      <div class="side"><div class="age">21</div></div>
+    </div>
+
+    <div class="stop" data-m="Mile 4 · The work">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 4</div><h2>The work.</h2><p>Early mornings nobody sees. Keeping your word. Showing up for your people. No announcement, just reps.</p></div>
+      <div class="side"><div class="ph"><video data-src="film-garage.mp4" data-poster="film-garage.jpg" muted loop playsinline preload="metadata"></video></div></div>
+    </div>
+
+    <div class="stop" data-m="Mile 5 · Certain">
+      <i class="dot"></i>
+      <div class="card"><div class="mile mono">Mile 5</div><h2>Certain.</h2><p>You stop needing the room to notice. You walk in, and it does anyway. Quiet, steady, sure of yourself.</p></div>
+      <div class="side"><div class="ph"><video data-src="worn-by-him.mp4" data-poster="worn-by-him.jpg" muted loop playsinline preload="metadata"></video></div></div>
+    </div>
+  </section>
+
+  <section class="him" id="him">
+    <div class="glow"></div>
+    <div class="pre">Don't be <s>the guy</s>.</div>
+    <h2><span>B</span><span>e</span> <span>H</span><span>im.</span></h2>
+    <div class="fit"><div class="in" id="fit"></div></div>
+    <div class="pick" id="pick" role="group" aria-label="Colour"></div>
+    <a class="cta" href="#top">Get yours, Drop 01 →</a>
+    <small>Embroidered. Small batch. Sample site, nothing is sold here.</small>
+  </section>
+</main>
+<footer>© 2026 Him. You were never trying to be the guy.</footer>
+
+<script>
+const I = '../../img/';
+document.querySelectorAll('[data-src]').forEach(e => e.src = I + e.dataset.src);
+document.querySelectorAll('[data-poster]').forEach(e => e.poster = I + e.dataset.poster);
+
+/* hero words */
+const h1 = document.getElementById('h1');
+h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w" style="transition-delay:${.15 + i * .12}s">${w}</span>`).join(' ');
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 80));
+
+/* "Him" letters: fix the split so the gold lands on "im." */
+const hh = document.querySelector('.him h2');
+hh.innerHTML = '<span>Be</span> <span>H</span><span>i</span><span>m.</span>';
+
+/* colours at the end, real photos only */
+const C = [['Black', '#151210', 'cut-hoodie-black.png'], ['Espresso', '#3b201c', 'cut-hoodie-espresso.png'], ['Forest', '#1f3a2c', 'cut-hoodie-forest.png']];
+const fit = document.getElementById('fit');
+C.forEach((c, i) => { const im = document.createElement('img'); im.src = I + c[2]; im.alt = 'Him hoodie, ' + c[0]; if (!i) im.className = 'on'; fit.appendChild(im); });
+document.getElementById('pick').innerHTML = C.map((c, i) => `<button aria-label="${c[0]}" style="background:${c[1]}" class="${i ? '' : 'on'}" data-i="${i}"></button>`).join('');
+document.getElementById('pick').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#pick button').forEach(x => x.classList.toggle('on', x === b));
+  fit.querySelectorAll('img').forEach((m, j) => m.classList.toggle('on', j === +b.dataset.i)); };
+
+/* the walk */
+const road = document.getElementById('road'), fill = road.querySelector('.fill'), walker = document.getElementById('walker');
+const stops = [...road.querySelectorAll('.stop')], where = document.getElementById('where'), him = document.getElementById('him');
+function tick(){
+  const H = innerHeight, r = road.getBoundingClientRect();
+  const y = Math.max(0, Math.min(r.height, H * .55 - r.top));
+  fill.style.setProperty('--r', (y / r.height).toFixed(4));
+  walker.style.setProperty('--y', y + 'px');
+  let label = 'Mile 0';
+  stops.forEach(s => {
+    const d = s.querySelector('.dot').getBoundingClientRect();
+    const on = d.top < H * .6; s.classList.toggle('on', on);
+    if (on) label = s.dataset.m;
+    const v = s.querySelector('video'); if (v) { const vr = v.getBoundingClientRect(); (vr.top < H && vr.bottom > 0) ? v.play().catch(() => {}) : v.pause(); }
+  });
+  const hr = him.getBoundingClientRect(); const end = hr.top < H * .55; him.classList.toggle('on', end);
+  where.textContent = end ? 'Him' : label;
+  const max = document.documentElement.scrollHeight - H;
+  document.documentElement.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+}
+addEventListener('scroll', tick, {passive: true}); addEventListener('resize', tick); tick();
+</script>
+<script>/* multi-page: section links open real pages */
+(function(){const K='K';
+if(K.length===1&&'ABCD'.includes(K)&&!/^#[A-D]-/.test(location.hash))history.replaceState(null,'','#'+K+'-'+(innerWidth<=620?'phone':'desk'));
+const MAP=[[/^(shop|collection|drop|pieces|studio|walk|details|rack|products?)$/,'shop.html'],[/^(story|her|road|about)$/,'story.html'],[/^(film|films|worn|look|lookbook|video)$/,'film.html'],[/^(join|access|contact)$/,'contact.html']];
+const TXT=[[/^(shop|shop now|shop the drop|see the pieces|buy)/i,'shop.html'],[/^(story|our story)/i,'story.html'],[/^(film|watch)/i,'film.html'],[/^(contact|early access)/i,'contact.html']];
+function run(){let n=0;document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);for(const[re,p]of MAP)if(re.test(id)){a.setAttribute('href',p);n++;break}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.textContent.trim();for(const[re,p]of TXT)if(re.test(t)){a.setAttribute('href',p);n++;break}});
+ if(n<3&&!document.getElementById('mpdock')){const d=document.createElement('nav');d.id='mpdock';
+  d.innerHTML='<a href="shop.html">Shop</a><a href="story.html">Story</a><a href="film.html">Film</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a>';
+  const s=document.createElement('style');s.textContent='#mpdock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);font:500 13px/1 system-ui,sans-serif}#mpdock a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;transition:background .25s}#mpdock a:hover{background:rgba(255,255,255,.14)}';
+  document.head.appendChild(s);document.body.appendChild(d)}}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})();</script></body>
+</html>
